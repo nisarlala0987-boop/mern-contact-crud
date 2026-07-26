@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+  
+</head>
+<body>
+  
+ <% contacts.forEach(contact => { %>
+    <p><%= contact.name %></p>
+    <p><%= contact.email %></p>
+    <a href="/edit/<%= contact._id %>">edit</a>
+    <a href="/delete/<%= contact._id %>">delete</a>
+  <% }); %>
+
+
+    
+</body>
+</html>
