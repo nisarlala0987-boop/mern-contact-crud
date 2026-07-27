@@ -19,8 +19,9 @@ mongoose.connect(process.env.MONGODB_URL)
 app.listen(port, () => {
   console.log(`Server is running on port ${port}`);
 });
-app.get("/test",async (req,res)=>{
 
+
+app.get("/test",async (req,res)=>{
 try {
 const user =new contact({name:"nisar"})
   await user.save()
@@ -28,8 +29,6 @@ res.send(user)
 } catch (error) {
   console.error(error)
 }
-await user.save()
-res.send(user)
 
 })
 
