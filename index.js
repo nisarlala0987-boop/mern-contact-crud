@@ -1,4 +1,6 @@
 import express from 'express';
+import {body ,validationResult} from 'express-validator'
+
 const app = express();
 const port =  3000;
 import dotenv from 'dotenv';
@@ -33,12 +35,28 @@ app.listen(port, () => {
 // }
 
 // })
+const validation=[
+body("name")
+.trim().isLength({min:3}).notEmpty(),
+body("email")
+.trim().isEmail().withMessage("please provie a valid email id")
+.notEmpty().normalizeEmail(),
+body("password")
+.isStrongPassword().withMessage("password must be strong")
+.isLength({min:6 , max:10}).withMessage("password must be 6 character long")
+.trim()
+]
 
-app.post("/add-contact", async (req,res)=>{
+app.post("/add-contact",validation ,async (req,res)=>{
   try {
+const Error = validationResult(req)
+if(!Error.isEmpty()){
+return  res.send(Error.array())
+
+}
    const adduser=new contact(req.body)
 await adduser.save() 
-res.redirect()
+res.redirect("/")
   }
   catch (error) {
     res.send("something went wrong")
@@ -50,6 +68,7 @@ res.redirect()
 app.get("/add-contact", (req, res) => {
   res.render("add-contact")
 })
+
 
 // app.get("/", async (req, res) => {
 //   const contacts = await contact.find()
