@@ -5,7 +5,7 @@ const userSchema = new mongoose.Schema({
 name:{type:String,required:true},
 email:{type:String,  required:true , unique:true},
 password:{type:String,  required:true , minlength:6},
-city:{type:String,  required:true , enum:["karachi","lahore","islamabad"]}
+city:{type:String,  required:true }
 })
 export const contact=mongoose.model("user",userSchema)
 

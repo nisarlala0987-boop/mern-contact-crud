@@ -53,9 +53,11 @@ app.post("/add-contact",validation ,async (req,res)=>{
   try {
 const Error = validationResult(req)
 if(!Error.isEmpty()){
-return  res.send(Error.array())
+  return    res.render("add-contact",{error:Error.array()})
+ 
 
 }
+
    const adduser=new contact(req.body)
 await adduser.save() 
 res.redirect("/")
@@ -65,10 +67,9 @@ res.redirect("/")
   }
 
 
-  
 })
 app.get("/add-contact", (req, res) => {
-  res.render("add-contact")
+  res.render("add-contact",{error:[]})
 })
 
 

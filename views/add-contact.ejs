@@ -10,9 +10,16 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        height: 100vh;
+        min-height: 100vh;
         background: #f2f2f2;
         margin: 0;
+        flex-direction: column;
+      }
+      .form-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 300px;
       }
       form {
         background: white;
@@ -22,7 +29,8 @@
         display: flex;
         flex-direction: column;
         gap: 12px;
-        width: 300px;
+        width: 100%;
+        box-sizing: border-box;
       }
       input {
         padding: 10px;
@@ -42,24 +50,49 @@
       button:hover {
         background: #45a049;
       }
+      .error-box {
+        background: #ffe6e6;
+        border: 1px solid #e74c3c;
+        color: #c0392b;
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .error-box ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+      .error-box li {
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
     </style>
-
-
 </head>
 <body>
 
-     <form action="/add-contact" method="post">
+  <div class="form-wrapper">
 
-<input type="text" name="name" placeholder="enter you name" >
-<input type="text" name="email" placeholder="enter you email">
-<input type="text" name="password" placeholder="enter your pass">
-<input type="text" name="city" placeholder="enter your city">
- 
-<button type="submit">Submit</button>
+    <% if (error && error.length > 0) { %>
+      <div class="error-box">
+        <ul>
+          <% error.forEach(err => { %>
+            <li><%= err.msg %></li>
+          <% }); %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/add-contact" method="post">
+      <input type="text" name="name" placeholder="enter you name">
+      <input type="text" name="email" placeholder="enter you email">
+      <input type="text" name="password" placeholder="enter your pass">
+      <input type="text" name="city" placeholder="enter your city">
+      <button type="submit">Submit</button>
     </form>
 
+  </div>
 
-
-    
 </body>
 </html>
