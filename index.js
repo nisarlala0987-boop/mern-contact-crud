@@ -44,7 +44,9 @@ body("email")
 body("password")
 .isStrongPassword().withMessage("password must be strong")
 .isLength({min:6 , max:10}).withMessage("password must be 6 character long")
-.trim()
+.trim(),
+body("city")
+.trim().isIn(["karachi", "lahore", "islamabad"]).withMessage("please provide a valid city")
 ]
 
 app.post("/add-contact",validation ,async (req,res)=>{
