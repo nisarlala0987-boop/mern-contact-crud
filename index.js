@@ -1,6 +1,6 @@
 import express from 'express';
 import {body ,validationResult} from 'express-validator'
-
+import bcrypt from 'bcrypt'
 const app = express();
 const port =  3000;
 import dotenv from 'dotenv';
