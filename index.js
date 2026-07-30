@@ -78,6 +78,12 @@ app.get("/add-contact", (req, res) => {
 //   res.render("home", { contacts })
 //   console.log(contact)
 // })
+
+// nisarkhana
+
+
+
+
 function myfunc (req,res,next) {
   console.log("request is approve")
   next()
